@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f6f4ed" />
+  <title>節氣日常 — 二十四節氣與行事曆</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="seasonal-guides.js" defer></script>
+  <script src="daily-poems.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="節氣日常首頁"><span class="brand-mark">日</span><span>節氣日常<small>SEASONS IN ORBIT</small></span></a>
+    <nav><a class="active" href="#calendar">節氣日曆</a><a href="#orbit">地球公轉</a><a href="#notes">我的記事</a></nav>
+    <button class="today-button" id="todayBtn">回到今天 <span>↗</span></button>
+  </header>
+
+  <section class="seasonal-guide" id="seasonalGuide" aria-live="polite" aria-label="本節氣生活指南">
+    <div class="seasonal-topline"><span class="seasonal-kicker"><i></i> FOLLOW THE SEASON</span><span class="seasonal-cycle" id="seasonalCycle">二十四節氣</span></div>
+    <div class="seasonal-main"><div class="seasonal-heading"><div><p class="seasonal-season" id="seasonalSeason">—</p><h2 id="seasonalName">—</h2><p class="seasonal-window" id="seasonalWindow">—</p></div><div class="seasonal-nav"><button id="seasonPrev" aria-label="上一節氣">←</button><span id="seasonIndex">— / 24</span><button id="seasonNext" aria-label="下一節氣">→</button></div></div>
+      <div class="seasonal-columns"><article><span class="guide-icon">習</span><div><h3>節氣習俗</h3><p id="seasonalCustom">—</p></div></article><article><span class="guide-icon">食</span><div><h3>飲食提醒</h3><p id="seasonalDiet">—</p></div></article><article><span class="guide-icon">居</span><div><h3>起居留意</h3><p id="seasonalLiving">—</p></div></article></div>
+      <div class="seasonal-foot"><span id="seasonalStatus">—</span><span class="seasonal-disclaimer">傳統習俗與生活參考，非醫療建議。</span><button id="seasonalToday">回到當前節氣　↗</button></div>
+    </div>
+  </section>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy"><p class="eyebrow"><span class="live-dot"></span> FOLLOW THE SUN · 2026</p>
+        <h1>跟著太陽，<br /><em>過好每個時節。</em></h1>
+        <p class="hero-desc">從日曆看見節氣的流轉，從地球的軌道理解季節。<br />記下日常，也記下時間的方向。</p>
+      </div>
+      <div class="hero-art" aria-hidden="true"><div class="sun-glow"></div><div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div><div class="hero-earth"><span></span></div><div class="art-sun">☼</div><span class="art-label">EARTH · 23.5°</span></div>
+      <div class="hero-date"><span id="heroDate">—</span><span class="date-line"></span><span id="heroLunar">—</span></div>
+    </section>
+
+    <section class="section calendar-section" id="calendar">
+      <div class="section-heading"><div><p class="eyebrow">YOUR SEASONAL PLANNER</p><h2>節氣日曆</h2></div><div class="month-nav"><button id="prevMonth" aria-label="上個月">←</button><strong id="monthTitle">—</strong><button id="nextMonth" aria-label="下個月">→</button></div></div>
+      <div class="calendar-layout">
+        <div class="calendar-card"><div class="weekdays"><span>日</span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span></div><div class="calendar-grid" id="calendarGrid"></div><div class="calendar-legend"><span><i class="legend-dot term-dot"></i>節氣</span><span><i class="legend-dot note-dot"></i>有記事</span><span><i class="legend-dot today-dot"></i>今天</span></div></div>
+        <aside class="day-card" id="dayCard"></aside>
+      </div>
+    </section>
+
+    <section class="orbit-section" id="orbit"><div class="section-heading"><div><p class="eyebrow">THE SUN’S APPARENT PATH</p><h2>此刻，地球在軌道上的位置</h2></div><p class="orbit-subtitle">節氣以太陽黃經為準，每隔約 15° 一節。</p></div>
+      <div class="orbit-layout"><div class="orbit-visual"><div class="orbit-ring"><div class="orbit-axis"></div><div class="sun-ray" id="sunRay" aria-hidden="true"></div><div class="orbit-sun"><span>☼</span></div><div class="orbit-earth-marker" id="earthMarker"><span class="earth-axis-tilt" aria-hidden="true"></span><div class="earth-ball"><span class="earth-surface" aria-hidden="true"></span><span class="earth-light"></span><i class="sun-point" id="sunPoint"></i></div><span class="marker-label" id="markerLabel">地球</span></div><div class="angle-label angle-top">180°<small>秋分</small></div><div class="angle-label angle-right">270°<small>冬至</small></div><div class="angle-label angle-bottom">0° / 360°<small>春分</small></div><div class="angle-label angle-left">90°<small>夏至</small></div></div><div class="orbit-meta"><span>黃道面角度 · 地球自轉示意</span><span>☀ 太陽　·　⊕ 地球</span></div></div>
+        <div class="orbit-info"><div class="degree-block"><span>目前太陽黃經</span><strong><b id="degreeValue">—</b><small>°</small></strong><div class="degree-track"><span id="degreeTrack"></span></div><div class="degree-scale"><span>0° 春分</span><span>90° 夏至</span><span>180° 秋分</span><span>270° 冬至</span></div></div><div class="sunlight-card"><span class="sunlight-symbol">☀</span><div><small>陽光直射地球</small><strong id="sunlightLatitude">—</strong><p>地表直射點 · 南北緯度</p></div><div class="orbit-angle-readout"><small>節氣位置</small><strong id="orbitAngleValue">—</strong></div></div><p class="orbit-relation" id="orbitRelation">公轉示意位置依太陽黃經標示</p><div class="next-term"><span class="mini-icon">✳</span><div><small>下一個節氣</small><strong id="nextTermName">—</strong><p id="nextTermDate">—</p></div><span class="countdown" id="countdown">—</span></div><p class="orbit-note">參考圖採用節氣黃經方位：0° 在下方，沿左、上、右至 360° 回到下方。地軸傾角約 23.5°；球面自轉、日照方向與直射緯度依季節位置示意。</p></div></div>
+    </section>
+
+    <section class="notes-section" id="notes"><div class="notes-title"><div><p class="eyebrow">A LITTLE SPACE FOR YOURSELF</p><h2>把日子，記下來。</h2><p>為選定的日期留一則備忘，靈感、約定或當天的心情都可以。</p></div><div class="notes-illustration" aria-hidden="true">✎</div></div><form id="noteForm" class="note-form"><label for="noteInput" class="sr-only">新增記事</label><input id="noteInput" maxlength="120" placeholder="今天想記下什麼？" required /><button type="submit">新增記事 <span>＋</span></button></form><div id="noteList" class="note-list"></div><p class="storage-hint">記事只會儲存在這個瀏覽器中。</p></section>
+  </main>
+  <footer><span class="brand-mark small">日</span><span>節氣日常</span><span class="footer-spacer"></span><span>觀天時 · 記日常</span><span>© 2026</span></footer>
+</body>
+</html>
