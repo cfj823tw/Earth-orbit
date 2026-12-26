@@ -7,21 +7,26 @@
   <title>節氣日常 — 二十四節氣與行事曆</title>
   <link rel="stylesheet" href="style.css" />
   <script src="seasonal-guides.js" defer></script>
+  <script src="seasonal-foods.js" defer></script>
   <script src="daily-poems.js" defer></script>
   <script src="app.js" defer></script>
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="#" aria-label="節氣日常首頁"><span class="brand-mark">日</span><span>節氣日常<small>SEASONS IN ORBIT</small></span></a>
+    <a class="brand" href="#" aria-label="節氣日常首頁"><span class="brand-mark">日</span><span>節氣日常<small>SEASONS IN ORBIT</small><small class="brand-copyright">Copyright © 2026 CFJ. All Rights Reserved.</small></span></a>
     <nav><a class="active" href="#calendar">節氣日曆</a><a href="#orbit">地球公轉</a><a href="#notes">我的記事</a></nav>
     <button class="today-button" id="todayBtn">回到今天 <span>↗</span></button>
   </header>
 
   <section class="seasonal-guide" id="seasonalGuide" aria-live="polite" aria-label="本節氣生活指南">
-    <div class="seasonal-topline"><span class="seasonal-kicker"><i></i> FOLLOW THE SEASON</span><span class="seasonal-cycle" id="seasonalCycle">二十四節氣</span></div>
+    <div class="seasonal-topline"><span class="seasonal-kicker"><i></i> FOLLOW THE SEASON</span><div class="seasonal-tools"><span class="seasonal-cycle" id="seasonalCycle">二十四節氣</span><button class="weather-location-button" id="weatherLocationBtn">取得所在地天氣</button></div></div>
     <div class="seasonal-main"><div class="seasonal-heading"><div><p class="seasonal-season" id="seasonalSeason">—</p><h2 id="seasonalName">—</h2><p class="seasonal-window" id="seasonalWindow">—</p></div><div class="seasonal-nav"><button id="seasonPrev" aria-label="上一節氣">←</button><span id="seasonIndex">— / 24</span><button id="seasonNext" aria-label="下一節氣">→</button></div></div>
       <div class="seasonal-columns"><article><span class="guide-icon">習</span><div><h3>節氣習俗</h3><p id="seasonalCustom">—</p></div></article><article><span class="guide-icon">食</span><div><h3>飲食提醒</h3><p id="seasonalDiet">—</p></div></article><article><span class="guide-icon">居</span><div><h3>起居留意</h3><p id="seasonalLiving">—</p></div></article></div>
+      <div class="food-water-grid"><section class="seasonal-produce"><div class="food-section-heading"><span class="food-heading-icon">旬</span><div><h3>台灣當季盛產食材</h3><small id="producePeriod">—</small></div></div><div class="produce-tags" id="produceTags"></div><p class="food-note" id="produceNote">—</p></section><section class="seasonal-soup"><div class="food-section-heading"><span class="food-heading-icon soup-icon">湯</span><div><h3 id="soupName">當季簡易湯水</h3><small>家常食譜 · 約 2－4 人份</small></div></div><p class="soup-ingredients" id="soupIngredients">—</p><p class="soup-method" id="soupMethod">—</p></section></div>
+      <p class="seasonal-food-source">產期會因品種、產區與天候變動；湯水是日常食譜，食材依個人飲食需求調整。產期參考：<a href="https://www.afa.gov.tw/cht/index.php?code=list&amp;ids=1103&amp;mod_code=search&amp;page=31&amp;period=" target="_blank" rel="noreferrer">農糧署農產品產地產期查詢</a>、<a href="https://kmweb.moa.gov.tw/redirect_files.php?id=288099#page=1" target="_blank" rel="noreferrer">農業知識入口網竹筍產期資料</a>。</p>
+      <div class="weather-alert" id="weatherAlert" hidden role="status"><span class="weather-symbol">☁</span><div><div class="weather-alert-heading"><strong id="weatherTitle">節氣轉換天氣提醒</strong><span id="weatherPlace"></span></div><p id="weatherMessage">—</p><small id="weatherDetail">—</small></div></div>
       <div class="seasonal-foot"><span id="seasonalStatus">—</span><span class="seasonal-disclaimer">傳統習俗與生活參考，非醫療建議。</span><button id="seasonalToday">回到當前節氣　↗</button></div>
+      <div class="weather-attribution"><a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Weather data by Open-Meteo.com</a></div>
     </div>
   </section>
 
@@ -48,8 +53,8 @@
         <div class="orbit-info"><div class="degree-block"><span>目前太陽黃經</span><strong><b id="degreeValue">—</b><small>°</small></strong><div class="degree-track"><span id="degreeTrack"></span></div><div class="degree-scale"><span>0° 春分</span><span>90° 夏至</span><span>180° 秋分</span><span>270° 冬至</span></div></div><div class="sunlight-card"><span class="sunlight-symbol">☀</span><div><small>陽光直射地球</small><strong id="sunlightLatitude">—</strong><p>地表直射點 · 南北緯度</p></div><div class="orbit-angle-readout"><small>節氣位置</small><strong id="orbitAngleValue">—</strong></div></div><p class="orbit-relation" id="orbitRelation">公轉示意位置依太陽黃經標示</p><div class="next-term"><span class="mini-icon">✳</span><div><small>下一個節氣</small><strong id="nextTermName">—</strong><p id="nextTermDate">—</p></div><span class="countdown" id="countdown">—</span></div><p class="orbit-note">參考圖採用節氣黃經方位：0° 在下方，沿左、上、右至 360° 回到下方。地軸傾角約 23.5°；球面自轉、日照方向與直射緯度依季節位置示意。</p></div></div>
     </section>
 
-    <section class="notes-section" id="notes"><div class="notes-title"><div><p class="eyebrow">A LITTLE SPACE FOR YOURSELF</p><h2>把日子，記下來。</h2><p>為選定的日期留一則備忘，靈感、約定或當天的心情都可以。</p></div><div class="notes-illustration" aria-hidden="true">✎</div></div><form id="noteForm" class="note-form"><label for="noteInput" class="sr-only">新增記事</label><input id="noteInput" maxlength="120" placeholder="今天想記下什麼？" required /><button type="submit">新增記事 <span>＋</span></button></form><div id="noteList" class="note-list"></div><p class="storage-hint">記事只會儲存在這個瀏覽器中。</p></section>
+    <section class="notes-section" id="notes"><div class="notes-title"><div><p class="eyebrow">A LITTLE SPACE FOR YOURSELF</p><h2>把日子，記下來。</h2><p>為選定的日期留一則備忘，靈感、約定或當天的心情都可以。</p></div><div class="notes-illustration" aria-hidden="true">✎</div></div><form id="noteForm" class="note-form"><label for="noteInput" class="sr-only">新增記事</label><input id="noteInput" maxlength="120" placeholder="今天想記下什麼？" required /><button type="submit">新增記事 <span>＋</span></button></form><div class="calendar-transfer"><button id="exportCalendar" type="button">匯出 .ics</button><label class="import-calendar" for="icsImport">匯入 .ics</label><input id="icsImport" type="file" accept=".ics,.ical,text/calendar" hidden /><span id="transferStatus" role="status" aria-live="polite"></span></div><p class="transfer-help">Google 日曆可在「設定 → 匯入與匯出」匯入；Apple 行事曆可用「檔案 → 匯入」。匯入會轉成日期記事，不保留時間與提醒；重複行程只匯入起始日。這是單次搬移，不會自動同步。</p><div id="noteList" class="note-list"></div><p class="storage-hint">記事只會儲存在這個瀏覽器中。</p></section>
   </main>
-  <footer><span class="brand-mark small">日</span><span>節氣日常</span><span class="footer-spacer"></span><span>觀天時 · 記日常</span><span>© 2026</span></footer>
+  <footer><span class="brand-mark small">日</span><span>節氣日常</span><span class="footer-spacer"></span><span>觀天時 · 記日常</span><span>© 2026</span><span class="footer-copyright">Copyright © 2026 CFJ. All Rights Reserved.</span></footer>
 </body>
 </html>
