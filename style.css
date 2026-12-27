@@ -92,6 +92,10 @@
 .wish-card-heading h4{margin:0;color:#53684f;font:600 12px var(--serif)}
 .wish-card-heading p{margin:3px 0 0;color:#9a9d91;font-size:8px}
 .wish-controls{display:flex;gap:7px;margin-top:11px}
+.wish-photo-controls{display:flex;flex-direction:column;gap:5px;margin-top:12px;color:#75856d;font-size:9px}
+.wish-photo-controls input{max-width:100%;font:inherit;color:#788578}
+.wish-photo-controls input::file-selector-button{margin-right:8px;border:1px solid #dfe4d8;border-radius:4px;background:#fffefa;padding:6px 9px;color:#52634e;font:inherit;cursor:pointer}
+.wish-photo-controls span{color:#9a9d8c;font-size:8px;overflow-wrap:anywhere}
 .wish-controls input{width:0;flex:1;min-width:0;border:1px solid #e2e5d9;border-radius:4px;background:#fffefa;padding:9px 10px;color:#455644;font-size:9px;outline:none}
 .wish-controls input:focus{border-color:#a9b695}
 .wish-controls button,.wish-actions button,.wish-actions a{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:4px;padding:0 11px;background:#758a68;color:white;text-decoration:none;font-size:8px;white-space:nowrap;cursor:pointer}
@@ -111,3 +115,4 @@
 .brand .brand-copyright{margin-top:3px;color:#9a9d92;font-size:6px;font-weight:400;letter-spacing:0;line-height:1.2}
 .footer-copyright{font-size:8px;color:#8d9287;white-space:nowrap}
 @media(max-width:600px){footer{flex-wrap:wrap;row-gap:8px}.footer-spacer{display:none}.footer-copyright{flex-basis:100%;text-align:right;white-space:normal}.brand .brand-copyright{max-width:160px;font-size:5px}}
+.day-guidance{display:grid;gap:6px;margin:11px 0 18px;padding:10px 11px;border:1px solid #ece9dc;border-radius:5px;background:#f8f7f0}.day-guidance>div{display:grid;grid-template-columns:36px 1fr;gap:7px;align-items:start;color:#687565;font-size:9px;line-height:1.7}.day-guidance b{color:#87936d;font-size:9px}.day-guidance>div:nth-child(2) b{color:#a17e78}.day-guidance small{margin-top:1px;color:#a2a294;font-size:7px}.day-guidance.unavailable{display:block;color:#9a9d91;font-size:8px}
